@@ -1,0 +1,10 @@
+{
+  "description": "Explore bespoke tailoring collections and services, customize luxury garments, learn about craftsmanship, and book a private consultation with an international fashion house.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
