@@ -42,11 +42,32 @@ export const services: Service[] = [
     includes: ['Personal pattern for your garment', 'Shoulder & waist shaping', 'Lining & button selection', 'Final pressing included'],
   },
   {
-    id: 'bridal-occasion', name: 'Bridal & Occasion Wear', img: '/img/editorial/wedding.jpg',
+    id: 'saree-styling', name: 'Saree Selection & Styling', img: '/img/ethnic/saree-kanchipuram.jpg',
+    price: 999, duration: '1 visit · draping lesson included', kind: 'saree',
+    desc: 'Kanjivaram, Banarasi, soft silk or cotton mulmul — we help you choose the weave, border and blouse that suit your skin tone, occasion and bearing.',
+    details: 'Nivi, madisar and seedha-pallu draping taught by our stylists; blouse blouse-piece stitched to your measurements.',
+    includes: ['Private cloth consultation', 'Drape styling session', 'Blouse made to measure', 'Occasion pairing advice'],
+  },
+  {
+    id: 'ethnic-womens', name: 'Ethnic & Festive Wear', img: '/img/ethnic/anarkali.jpg',
+    price: 1499, duration: '2–4 weeks · made to order', kind: 'salwar',
+    desc: 'Churidars, anarkalis, kurtis and lehenga cholis in handloom cotton, silk blends and georgette — festive dressing, made for you.',
+    details: 'Choose fabric, neck, sleeve, bottom style and dupatta; festive embroidery and gota work available on request.',
+    includes: ['Fabric & colour consultation', 'Custom measurements', 'Dupatta & blouse options', 'Festive embroidery upgrade'],
+  },
+  {
+    id: 'ethnic-mens', name: "Kurta, Veshti & Ethnic Wear", img: '/img/ethnic/veshti-tamil.jpg',
+    price: 1499, duration: '2–3 weeks · made to order', kind: 'kurta',
+    desc: 'Cotton and silk kurtas, kurta-pyjama sets, veshti-shirt sets and bandhgala jackets — the complete South Indian wardrobe.',
+    details: 'Collar, sleeve, length and bottom pairing chosen with you; veshti pleats finished by hand.',
+    includes: ['Kurta / veshti / achkan options', 'Custom measurements', 'Fabric & colour selection', 'Hand-finished pleats & hems'],
+  },
+  {
+    id: 'bridal-occasion', name: 'Bridal & Occasion Wear', img: '/img/ethnic/lehenga-bridal.jpg',
     price: 29999, duration: '10–14 weeks · 4 fittings', kind: 'womens',
-    desc: 'A garment made for a particular day, with all the care needed to wear it well beyond the occasion.',
-    details: 'Barathea, silk, velvet and satin; explore dinner jackets, ceremony suiting and bridal tailoring.',
-    includes: ['Private design consultation', 'Multiple fittings & revisions', 'Veil & overskirt coordination', 'Priority atelier scheduling'],
+    desc: 'A garment made for a particular day — Kanjivaram sarees, bridal lehengas, madisar drapes or a couture gown, with all the care needed to wear it well beyond the occasion.',
+    details: 'Kanjivaram and Banarasi silks, silk crepe, velvet and zardozi; explore sarees, lehengas, dinner jackets and bridal tailoring.',
+    includes: ['Private design consultation', 'Multiple fittings & revisions', 'Dupatta, veil & blouse coordination', 'Priority atelier scheduling'],
   },
   {
     id: 'alterations', name: 'Precision Alterations', img: '/img/editorial/craft2.jpg',
@@ -80,7 +101,7 @@ export const process = [
 export const story = [
   ['Our Philosophy', 'Clothes should follow the wearer, not the other way around. We look for balance rather than symmetry, ease rather than excess and a fit that belongs to you.'],
   ['The Art of Craftsmanship', 'Our work begins on the cutting table. Chalk marks become a pattern; the pattern becomes a canvas, then a garment refined by hand.'],
-  ['Our Story', 'Thread & Fit was conceived as a quieter kind of tailoring house: a studio where the relationship between tailor and client has room to develop.'],
+  ['Our Story', 'Thread & Fit was conceived as a quieter kind of tailoring house: a studio where the relationship between tailor and client has room to develop — now rooted in Chennai, with sarees from Kanchipuram and silhouettes for every Indian occasion.'],
   ['Our Process', 'Consultation, cloth selection, pattern cutting and fittings are done in sequence. Each fitting gives the maker another chance to perfect the garment.'],
   ['The Atelier', 'Our studio concept brings the cutting room and fitting room into one place. You can see and handle the cloth before a single cut is made.'],
   ['Our Team', 'The cutter drafts the pattern. The makers bring it together. Your fitter observes how the garment moves and carries those details back to the worktable.'],
@@ -100,6 +121,11 @@ export const fabrics = [
   ['Velvet', 'Cotton and silk velvets for dinner jackets and evening pieces.'],
   ['Tweed', 'Donegal and herringbone tweeds with the texture of the countryside.'],
   ['Silk Blends', 'Silk crepe, charmeuse and grosgrain for dresses, linings and accents.'],
+  ['Kanjivaram Silk', 'Handwoven mulberry silk from Kanchipuram with temple-border pallus and real zari work.'],
+  ['Banarasi & Katan Silk', 'Butidar butis and woven gold borders from the looms of Varanasi and Kanchipuram.'],
+  ['Handloom Cotton', 'Khadi and handloom cottons from Tamil Nadu weavers — breathable, textured and honest.'],
+  ['Mulmul & Cambric', 'Feather-light mulmul and crisp cambric for kurtis, shirts and summer sarees.'],
+  ['Georgette & Crepe', 'Fluid georgettes and crepes for kurtis, lehengas and occasion drapes.'],
 ] as const;
 
 export const measures = [
@@ -137,6 +163,26 @@ export const measures = [
       ['Natural waist', 'Bend gently to one side to locate the natural waist. Stand upright and measure around that point.', 148],
       ['Hip', 'Measure around the fullest part of the hip and seat, keeping the tape level and your feet together.', 179],
       ['Shoulder to hem', 'Measure from the shoulder point down the side to your preferred garment length.', 232],
+    ],
+  },
+  {
+    name: 'Saree & blouse', img: '/img/ethnic/saree-kanchipuram.jpg',
+    items: [
+      ['Blouse length', 'Measure from the base of the neck down the back to where the blouse should end.', 150],
+      ['Bust', 'Measure across the fullest part of the bust, arms relaxed at your sides.', 108],
+      ['Natural waist', 'Bend gently to find the waist; measure around the narrowest point.', 148],
+      ['Hip', 'Measure around the fullest part of the hip for the pallu and blouse fit.', 179],
+      ['Blouse sleeve', 'From the shoulder point down the outside of the arm to your preferred sleeve length.', 200],
+    ],
+  },
+  {
+    name: 'Kurta & ethnic', img: '/img/ethnic/kurta-brown.jpg',
+    items: [
+      ['Neck', 'Wrap the tape at the base of the neck for the kurta neckline.', 66],
+      ['Shoulder', 'Across the upper back, measure from one shoulder edge to the other.', 82],
+      ['Chest', 'Measure around the fullest part of the chest, tape level under the arms.', 108],
+      ['Kurta length', 'From the base of the collar down the back to your preferred hem — knee, calf or ankle.', 190],
+      ['Veshti / pyjama waist', 'Measure around the waist where the bottom garment will sit.', 132],
     ],
   },
 ] as const;

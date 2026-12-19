@@ -35,8 +35,8 @@ export default function Bespoke() {
               { img: '/img/editorial/fabric2.jpg', name: 'Linen & cotton', text: fabrics[1][1] + ' ' + fabrics[2][1] },
               { img: '/img/editorial/evening.jpg', name: 'Velvet & silk', text: fabrics[3][1] + ' ' + fabrics[5][1] },
               { img: '/img/editorial/atelier.jpg', name: 'Tweed', text: fabrics[4][1] },
-              { img: '/img/editorial/consult.jpg', name: 'Handle & drape', text: 'Every cloth is handled in daylight before it is chosen. Weight, nap and fall decide the cut.' },
-              { img: '/img/editorial/craft2.jpg', name: 'At the cutting table', text: 'Your pattern is drafted by hand, then cut on the table you can watch from the viewing gallery.' },
+              { img: '/img/ethnic/embroidery2.jpg', name: 'Handle & drape', text: 'Every cloth is handled in daylight before it is chosen. Weight, nap and fall decide the cut.' },
+              { img: '/img/ethnic/tailor-india.jpg', name: 'At the cutting table', text: 'Your pattern is drafted by hand, then cut on the table you can watch from the viewing gallery.' },
             ].map((f, i) => (
               <Reveal key={f.name} delay={i * 80}>
                 <figure className="group relative overflow-hidden">
@@ -57,7 +57,10 @@ export default function Bespoke() {
       <section className={`${container} py-16 sm:py-24`}>
         <SectionHead index="03" label="What we make" title={<>Tailoring, <em>made personal.</em></>} link="All services" linkHref="#/services" />
         <div className="grid gap-x-12 md:grid-cols-2">
-          {services.slice(0, 4).map((s, i) => (
+          {(['bespoke-suit', 'saree-styling', 'ethnic-womens', 'womens-bespoke'] as const)
+            .map((sid) => services.find((s) => s.id === sid))
+            .filter((s): s is (typeof services)[number] => Boolean(s))
+            .map((s, i) => (
             <Reveal key={s.id} delay={i * 60}>
               <a href={`#/services/${s.id}`} className={`group flex min-h-24 items-center gap-4 border-t py-4 ${rule}`}>
                 <span className="text-sm text-bronze">0{i + 1}</span>
@@ -73,7 +76,7 @@ export default function Bespoke() {
       </section>
 
       <section className="relative isolate grid min-h-[420px] place-items-center bg-ink text-center text-ivory">
-        <Photo src="/img/editorial/wedding.jpg" alt="" className="absolute inset-0 -z-20" position="object-[center_35%]" />
+        <Photo src="/img/ethnic/wedding-south2.jpg" alt="" className="absolute inset-0 -z-20" position="object-[center_35%]" />
         <div className="absolute inset-0 -z-10 bg-black/60" />
         <div className="px-5 py-20">
           <Label dark>Step one is a conversation</Label>

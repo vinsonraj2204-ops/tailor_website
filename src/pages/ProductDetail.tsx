@@ -19,6 +19,7 @@ export default function ProductDetail({ product: p }: { product: Product }) {
   const [fabric, setFabric] = useState(p.materials[0]);
   const [colour, setColour] = useState(colourways[0]);
   const [selections, setSelections] = useState<Record<string, string>>({});
+  const [size, setSize] = useState('');
   const [notes, setNotes] = useState('');
   const [added, setAdded] = useState(false);
   const { inWishlist, toggleWishlist, addToCart } = useShop();
@@ -37,14 +38,22 @@ export default function ProductDetail({ product: p }: { product: Product }) {
   );
   const estimate = Math.max(0, p.price + delta);
 
+  const sizeOptions = useMemo(() => {
+    if (p.kind === 'saree') return ['Free size (with blouse)', 'Free size (blouse custom)', 'Custom measurements'];
+    if (p.kind === 'salwar' || p.kind === 'kurti' || p.kind === 'kurta' || p.kind === 'womens') return ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', 'Custom measurements'];
+    if (p.kind === 'casual' || p.kind === 'shirt') return ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
+    return ['36', '38', '40', '42', '44', '46', '48', 'Custom measurements'];
+  }, [p.kind]);
+
   const summary = useMemo(() => {
     const parts = [`${fabric}`, colour.label];
+    if (size) parts.push(`Size: ${size}`);
     groups.forEach((g) => {
       const sel = selections[g.key] ?? g.options[0].label;
       parts.push(`${g.label}: ${sel}`);
     });
     return parts.join(' · ');
-  }, [groups, selections, fabric, colour]);
+  }, [groups, selections, fabric, colour, size]);
 
   const gallery = galleryViews(p);
 
@@ -95,11 +104,19 @@ export default function ProductDetail({ product: p }: { product: Product }) {
           </p>
 
           <div className="grid gap-5">
-            <Field label="Fabric">
-              <select className={control} value={fabric} onChange={(e) => setFabric(e.target.value)}>
-                {p.materials.map((m) => <option key={m}>{m}</option>)}
-              </select>
-            </Field>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="Fabric">
+                <select className={control} value={fabric} onChange={(e) => setFabric(e.target.value)}>
+                  {p.materials.map((m) => <option key={m}>{m}</option>)}
+                </select>
+              </Field>
+              <Field label="Size">
+                <select className={control} value={size} onChange={(e) => setSize(e.target.value)}>
+                  <option value="">Select size</option>
+                  {sizeOptions.map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </Field>
+            </div>
 
             <fieldset>
               <legend className="mb-2 text-sm font-bold">Colour</legend>

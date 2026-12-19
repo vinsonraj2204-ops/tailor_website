@@ -138,6 +138,171 @@ export const optionGroups: Record<ProductKind, OptionGroup[]> = {
       { label: 'No lapel', delta: -300 },
     ]},
   ],
+  saree: [
+    { label: 'Fabric', key: 'fabric', options: [
+      { label: 'Kanjivaram silk', delta: 0 },
+      { label: 'Katan silk', delta: 4000 },
+      { label: 'Soft silk', delta: -3000 },
+      { label: 'Cotton mulmul', delta: -5000 },
+      { label: 'Georgette', delta: -2000 },
+    ]},
+    { label: 'Border style', key: 'border', options: [
+      { label: 'Temple border', delta: 0 },
+      { label: 'Broad zari border', delta: 2000 },
+      { label: 'Minimal border', delta: -1000 },
+      { label: 'Contrast border', delta: 500 },
+    ]},
+    { label: 'Zari work', key: 'zari', options: [
+      { label: 'Pure zari pallu', delta: 0 },
+      { label: 'Checkered zari', delta: 1000 },
+      { label: 'No zari (cotton look)', delta: -2000 },
+    ]},
+    { label: 'Blouse', key: 'blouse', options: [
+      { label: 'Matching blouse', delta: 0 },
+      { label: 'Contrast blouse', delta: 800 },
+      { label: 'Embroidered blouse', delta: 2500 },
+      { label: 'Readymade blouse', delta: -500 },
+    ]},
+    { label: 'Drape', key: 'drape', options: [
+      { label: 'Nivi drape', delta: 0 },
+      { label: 'Madisar seedhusam', delta: 3000 },
+      { label: 'Seedha pallu', delta: 0 },
+    ]},
+  ],
+  salwar: [
+    { label: 'Fabric', key: 'fabric', options: [
+      { label: 'As shown', delta: 0 },
+      { label: 'Silk blend', delta: 2500 },
+      { label: 'Cotton', delta: -800 },
+      { label: 'Georgette', delta: 1200 },
+    ]},
+    { label: 'Neck design', key: 'neck', options: [
+      { label: 'Round neck', delta: 0 },
+      { label: 'V-neck', delta: 0 },
+      { label: 'Keyhole neck', delta: 500 },
+      { label: 'Square neck', delta: 500 },
+    ]},
+    { label: 'Sleeve style', key: 'sleeve', options: [
+      { label: 'Full sleeve', delta: 0 },
+      { label: 'Three-quarter', delta: 0 },
+      { label: 'Short sleeve', delta: -300 },
+      { label: 'Sleeveless', delta: -500 },
+    ]},
+    { label: 'Bottom style', key: 'bottom', options: [
+      { label: 'Churidar', delta: 0 },
+      { label: 'Salwar', delta: 0 },
+      { label: 'Palazzo', delta: 500 },
+      { label: 'Patiala salwar', delta: 800 },
+    ]},
+    { label: 'Fit', key: 'fit', options: [
+      { label: 'Classic', delta: 0 },
+      { label: 'Closer cut', delta: 0 },
+      { label: 'Relaxed', delta: 0 },
+    ]},
+    { label: 'Dupatta', key: 'dupatta', options: [
+      { label: 'Matching dupatta', delta: 0 },
+      { label: 'Contrast dupatta', delta: 1000 },
+      { label: 'Embroidered dupatta', delta: 3000 },
+      { label: 'No dupatta', delta: -1500 },
+    ]},
+  ],
+  kurti: [
+    { label: 'Fabric', key: 'fabric', options: [
+      { label: 'As shown', delta: 0 },
+      { label: 'Pure cotton', delta: -500 },
+      { label: 'Cotton silk', delta: 1000 },
+      { label: 'Georgette', delta: 1500 },
+      { label: 'Handloom cotton', delta: 800 },
+    ]},
+    { label: 'Length', key: 'length', options: [
+      { label: 'Knee length', delta: 0 },
+      { label: 'Calf length', delta: 0 },
+      { label: 'Midi length', delta: 500 },
+      { label: 'Floor length', delta: 3000 },
+    ]},
+    { label: 'Neck design', key: 'neck', options: [
+      { label: 'Round neck', delta: 0 },
+      { label: 'V-neck', delta: 0 },
+      { label: 'Keyhole neck', delta: 500 },
+      { label: 'Mandarin collar', delta: 500 },
+    ]},
+    { label: 'Sleeve design', key: 'sleeve', options: [
+      { label: 'Full sleeve', delta: 0 },
+      { label: 'Three-quarter', delta: 0 },
+      { label: 'Short sleeve', delta: -300 },
+      { label: 'Cap sleeve', delta: -500 },
+    ]},
+    { label: 'Fit', key: 'fit', options: [
+      { label: 'Straight', delta: 0 },
+      { label: 'Flared (anarkali)', delta: 1000 },
+      { label: 'Relaxed', delta: 0 },
+    ]},
+  ],
+  kurta: [
+    { label: 'Fabric', key: 'fabric', options: [
+      { label: 'As shown', delta: 0 },
+      { label: 'Pure cotton', delta: -600 },
+      { label: 'Silk', delta: 2500 },
+      { label: 'Cotton silk', delta: 1200 },
+      { label: 'Linen blend', delta: 800 },
+    ]},
+    { label: 'Collar', key: 'collar', options: [
+      { label: 'Band collar', delta: 0 },
+      { label: 'Spread collar', delta: 0 },
+      { label: 'Mandarin (nehru) collar', delta: 800 },
+      { label: 'No collar', delta: 0 },
+    ]},
+    { label: 'Sleeve', key: 'sleeve', options: [
+      { label: 'Full sleeve', delta: 0 },
+      { label: 'Three-quarter', delta: 0 },
+      { label: 'Short sleeve', delta: -400 },
+    ]},
+    { label: 'Length', key: 'length', options: [
+      { label: 'Knee length', delta: 0 },
+      { label: 'Below knee', delta: 0 },
+      { label: 'Calf length', delta: 1000 },
+      { label: 'Ankle length', delta: 2000 },
+    ]},
+    { label: 'Fit', key: 'fit', options: [
+      { label: 'Classic', delta: 0 },
+      { label: 'Slim', delta: 0 },
+      { label: 'Relaxed', delta: 0 },
+    ]},
+    { label: 'Bottom pairing', key: 'bottom', options: [
+      { label: 'Churidar', delta: 0 },
+      { label: 'Pyjama', delta: 800 },
+      { label: 'Jeans / trousers', delta: 0 },
+      { label: 'Veshti / dhoti', delta: 1500 },
+      { label: 'Kurta only', delta: -1500 },
+    ]},
+  ],
+  casual: [
+    { label: 'Fabric', key: 'fabric', options: [
+      { label: 'As shown', delta: 0 },
+      { label: 'Compact cotton', delta: 0 },
+      { label: 'Pima cotton', delta: 500 },
+      { label: 'Slub cotton', delta: 0 },
+      { label: 'Heavyweight cotton', delta: 400 },
+      { label: 'Linen blend', delta: 800 },
+    ]},
+    { label: 'Fit', key: 'fit', options: [
+      { label: 'Regular', delta: 0 },
+      { label: 'Slim', delta: 0 },
+      { label: 'Relaxed', delta: 0 },
+      { label: 'Oversized', delta: 200 },
+    ]},
+    { label: 'Sleeve', key: 'sleeve', options: [
+      { label: 'Short sleeve', delta: 0 },
+      { label: 'Full sleeve', delta: 0 },
+      { label: 'Half sleeve', delta: 0 },
+    ]},
+    { label: 'Collar', key: 'collar', options: [
+      { label: 'Crew neck', delta: 0 },
+      { label: 'V-neck', delta: 0 },
+      { label: 'Polo collar', delta: 400 },
+      { label: 'Camp collar', delta: 600 },
+    ]},
+  ],
   womens: [
     { label: 'Garment type', key: 'gtype', options: [
       { label: 'As shown', delta: 0 },

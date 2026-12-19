@@ -56,7 +56,7 @@ export default function Measurements() {
             <Reveal delay={120}>
               <Photo src={m.img} alt={`${m.name} measurement guide`} className="aspect-[16/10]" />
               <div className="mt-6 flex flex-wrap gap-4">
-                <Action href={ctaUrl(m.name === 'Women’s wear' ? "Women's Bespoke" : m.name === 'Suit' ? 'Bespoke Suiting' : m.name === 'Shirt' ? 'Custom Shirts' : 'Tailored Trousers')} variant="ink">
+                <Action href={ctaUrl(m.name === 'Women’s wear' ? "Women's Bespoke" : m.name === 'Suit' ? 'Bespoke Suiting' : m.name === 'Shirt' ? 'Custom Shirts' : m.name === 'Saree & blouse' ? 'Saree Selection & Styling' : m.name === 'Kurta & ethnic' ? 'Kurta, Veshti & Ethnic Wear' : 'Tailored Trousers')} variant="ink">
                   Book a measurement session
                 </Action>
                 <a href="#/collections" className="inline-flex min-h-[49px] items-center gap-3 border-b border-current text-sm font-bold uppercase tracking-[.095em] hover:text-bronze">
@@ -74,7 +74,7 @@ export default function Measurements() {
         <div className={`${container} py-14 sm:py-20`}>
           <Label>Good to know</Label>
           <h2 className={`${display} mt-4 text-[clamp(2.4rem,4vw,4rem)]`}>Measure once.<br /><em className="text-bronze">Measure right.</em></h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {measures.map((g, i) => (
               <button key={g.name} type="button" onClick={() => { setGroup(i); setIndex(0); document.getElementById('measure-workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className={`group border-t pt-4 text-left ${rule} transition-colors hover:border-bronze`}>
                 <span className="font-display text-4xl italic text-bronze">0{i + 1}</span>

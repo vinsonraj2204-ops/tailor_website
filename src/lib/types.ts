@@ -1,12 +1,16 @@
 export type Gender = 'Men' | 'Women' | 'Unisex';
-export type ProductKind = 'suit' | 'shirt' | 'trouser' | 'blazer' | 'waistcoat' | 'womens';
+export type ProductKind = 'suit' | 'shirt' | 'trouser' | 'blazer' | 'waistcoat' | 'womens' | 'saree' | 'salwar' | 'kurti' | 'kurta' | 'casual';
 export type Category =
+  | 'Sarees'
+  | 'Churidars & Kurtis'
+  | "Men's Ethnic"
+  | 'Casual Wear'
   | "Men's Suits"
   | "Women's Wear"
-  | "Shirts"
-  | "Trousers"
-  | "Occasion Wear"
-  | "Blazers & Waistcoats";
+  | 'Shirts'
+  | 'Trousers'
+  | 'Occasion Wear'
+  | 'Blazers & Waistcoats';
 
 export interface Product {
   id: string;

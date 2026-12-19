@@ -183,7 +183,7 @@ export default function Appointment({ params }: { params: URLSearchParams }) {
                       <textarea className={control} rows={5} value={data.notes} onChange={(e) => update('notes', e.target.value)} placeholder="Occasion, timeline, fabric preferences, measurements you already have…" />
                     </Field>
                     <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                      {['Wedding / occasion', 'First bespoke suit', 'Alterations only', 'Gift'].map((chip) => (
+                      {['Wedding / occasion', 'Ethnic / festive wear', 'First bespoke suit', 'Alterations only', 'Gift'].map((chip) => (
                         <button key={chip} type="button" onClick={() => update('notes', data.notes ? `${data.notes}\n${chip}` : chip)} className={`min-h-11 border px-3 text-sm transition-colors ${data.notes.includes(chip) ? 'border-ink bg-ink text-ivory' : 'border-ink/35 hover:border-ink'}`}>
                           {chip}
                         </button>

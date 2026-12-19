@@ -47,7 +47,7 @@ export default function About() {
           </Reveal>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { src: '/img/editorial/atelier.jpg', alt: 'The atelier fitting room' },
+              { src: '/img/ethnic/tailor-india.jpg', alt: 'A tailor at work in the Thread & Fit atelier' },
               { src: '/img/editorial/atelier2.jpg', alt: 'The cloth library' },
               { src: '/img/editorial/consult.jpg', alt: 'A private consultation' },
               { src: '/img/editorial/fabric.jpg', alt: 'Fabric swatches' },

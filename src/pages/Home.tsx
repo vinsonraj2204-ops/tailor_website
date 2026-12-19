@@ -10,7 +10,7 @@ import type { Product } from '@/lib/types';
 function HomeHero() {
   return (
     <section className="relative isolate flex min-h-[max(700px,82svh)] flex-col justify-between overflow-hidden bg-ink pt-[78px] text-ivory">
-      <Photo src="/img/editorial/hero.jpg" alt="A charcoal bespoke suit in a softly lit atelier" eager position="object-[63%_top] sm:object-[center_20%] [animation:kenburns_22s_ease-out_both]" className="absolute inset-0 -z-20" />
+      <Photo src="/img/ethnic/saree-bridal2.jpg" alt="A South Indian bride in a silk saree, Chennai" eager position="object-[63%_top] sm:object-[center_20%] [animation:kenburns_22s_ease-out_both]" className="absolute inset-0 -z-20" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(13,11,9,.88),rgba(13,11,9,.45)_47%,rgba(13,11,9,.06)_83%),linear-gradient(0deg,rgba(10,9,7,.72),transparent_23%,transparent_77%,rgba(10,9,7,.55))] max-sm:bg-[linear-gradient(90deg,rgba(13,11,9,.79),rgba(13,11,9,.42)),linear-gradient(0deg,rgba(10,9,7,.8),transparent_42%)]" />
       <div className={`${container} flex flex-1 items-center pb-9 pt-20 sm:pt-14 lg:pb-7`}>
         <div className="animate-enter">
@@ -18,7 +18,7 @@ function HomeHero() {
           <h1 className="mt-6 font-display text-[clamp(3.55rem,8.2vw,9.4rem)] leading-[.78] font-medium tracking-[-.052em]">
             THE ART OF<br /><em className="font-normal text-gold">PERFECT FIT.</em>
           </h1>
-          <p className="mt-8 max-w-[390px] text-base leading-7 text-ivory">Every detail tells a story. Every stitch defines your identity.</p>
+          <p className="mt-8 max-w-[390px] text-base leading-7 text-ivory">Kanchipuram silks, handloom cottons and heritage weaves — tailored to the Indian silhouette, finished by hand.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Action href="#/bespoke">Discover Bespoke</Action>
             <Action href={ctaUrl()} variant="ghost">Book your private consultation</Action>
@@ -61,8 +61,9 @@ function Intro() {
 
 function CollectionGrid() {
   const [quick, setQuick] = useState<Product>();
-  const featured = products.filter((p) => p.badge || p.popular && p.popular > 90).slice(0, 4);
-  const picks = featured.length >= 4 ? featured : products.slice(0, 4);
+  const picks = ['kanchipuram-silk', 'anarkali-churidar', 'signature-suit', 'bridal-lehenga']
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
   return (
     <section className="bg-[#eae2d5]">
       <div className={`${container} py-16 sm:py-24`}>
@@ -126,7 +127,7 @@ function FabricShowcase() {
       <Reveal>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <Label>05 / The Cloth Library</Label>
+            <Label>07 / The Cloth Library</Label>
             <h2 className={`${display} mt-4`}>Woven for <em className="text-bronze">one person.</em></h2>
           </div>
           <LinkLine href="#/collections">Explore the collection</LinkLine>
@@ -134,9 +135,9 @@ function FabricShowcase() {
       </Reveal>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {[
-          { img: '/img/editorial/fabric.jpg', label: 'Wool & flannel' },
-          { img: '/img/editorial/fabric2.jpg', label: 'Linen & cotton' },
-          { img: '/img/editorial/craft2.jpg', label: 'The cutting table' },
+          { img: '/img/ethnic/saree-kanchipuram.jpg', label: 'Kanjivaram silk' },
+          { img: '/img/ethnic/saree-cotton.jpg', label: 'Handloom cotton' },
+          { img: '/img/ethnic/embroidery2.jpg', label: 'Zardozi & gota work' },
         ].map((f, i) => (
           <Reveal key={f.label} delay={i * 100}>
             <a href="#/collections" className="group relative block overflow-hidden">
@@ -152,7 +153,7 @@ function FabricShowcase() {
       </div>
       <Reveal delay={150} className="mt-10">
         <div className="grid gap-4 border-y border-ink/15 py-6 sm:grid-cols-3">
-          {fabrics.slice(0, 3).map(([name, text]) => (
+          {fabrics.slice(6, 10).map(([name, text]) => (
             <div key={name} className="px-2">
               <h3 className={`${keyline} text-bronze`}>{name}</h3>
               <p className="mt-2 text-sm leading-6 text-[#544a40]">{text}</p>
@@ -165,11 +166,14 @@ function FabricShowcase() {
 }
 
 function ServicesTeaser() {
+  const teaser = ['bespoke-suit', 'saree-styling', 'ethnic-mens', 'womens-bespoke']
+    .map((id) => services.find((s) => s.id === id))
+    .filter((s): s is (typeof services)[number] => Boolean(s));
   return (
     <section className={`${container} py-16 sm:py-24`}>
-      <Reveal><Label>06 / Signature Services</Label><h2 className={`${display} mt-4`}>Tailoring, <em className="text-bronze">made personal.</em></h2></Reveal>
+      <Reveal><Label>08 / Signature Services</Label><h2 className={`${display} mt-4`}>Tailoring, <em className="text-bronze">made personal.</em></h2></Reveal>
       <div className="mt-8 grid gap-x-12 md:grid-cols-2">
-        {services.slice(0, 4).map((s, i) => (
+        {teaser.map((s, i) => (
           <Reveal key={s.id} delay={i * 80}>
             <a href={`#/services/${s.id}`} className={`group flex min-h-24 items-center gap-4 border-t py-4 ${rule}`}>
               <span className="text-sm text-bronze">0{i + 1}</span>
@@ -187,16 +191,83 @@ function ServicesTeaser() {
   );
 }
 
+function FestiveEdit() {
+  const cards = [
+    { img: '/img/ethnic/wedding-south2.jpg', title: 'Wedding Collection', text: 'Kanjivaram silks, madisar drapes and bridal lehengas — cut for the biggest days.', cat: 'Occasion Wear' },
+    { img: '/img/ethnic/saree-bridal.jpg', title: 'Bridal Collection', text: 'Temple borders, handwoven zari and nine-yard drapes from the weavers of Kanchipuram.', cat: 'Sarees' },
+    { img: '/img/ethnic/festive-women.jpg', title: 'Festive Collection', text: 'Pongal mornings, Diwali evenings and Thai Poosam — dressed for every lamp lit.', cat: 'Churidars & Kurtis' },
+    { img: '/img/ethnic/kurta-set.jpg', title: 'Family & Traditional', text: 'Kurtas, veshti sets and achkans for the whole family, from baraat to temple.', cat: "Men's Ethnic" },
+  ];
+  return (
+    <section className="bg-charcoal text-ivory">
+      <div className={`${container} py-16 sm:py-24`}>
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <Label dark>05 / The Festive Edit</Label>
+              <h2 className={`${display} mt-4`}>Dressed for <em className="text-gold">every celebration.</em></h2>
+            </div>
+            <LinkLine href="#/collections">Shop festive wear</LinkLine>
+          </div>
+        </Reveal>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((c, i) => (
+            <Reveal key={c.title} delay={i * 90}>
+              <a href={`#/collections?cat=${encodeURIComponent(c.cat)}`} className="group relative block overflow-hidden">
+                <Photo src={c.img} alt={c.title} className="aspect-[3/4]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <h3 className="font-display text-3xl italic transition-transform duration-500 group-hover:-translate-y-1">{c.title}</h3>
+                  <p className="mt-1 max-w-55 text-xs leading-5 text-ivory/85">{c.text}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold tracking-[.2em] text-gold uppercase">
+                    Explore <span className="transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span>
+                  </span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SouthHeritage() {
+  return (
+    <section className={`${container} grid items-center gap-9 py-16 sm:py-24 lg:grid-cols-2 lg:gap-[7%]`}>
+      <Reveal>
+        <div className="grid grid-cols-2 gap-4">
+          <Photo src="/img/ethnic/langa-voni.jpg" alt="Pavadai davani — South Indian half-saree" className="aspect-[3/4]" />
+          <Photo src="/img/ethnic/tamil-girls.jpg" alt="Young women in traditional Tamil attire" className="mt-8 aspect-[3/4]" />
+        </div>
+      </Reveal>
+      <Reveal delay={120}>
+        <Label>06 / South Indian Heritage</Label>
+        <h2 className={`${display} mt-4 text-[clamp(2.6rem,4.5vw,4.6rem)]`}>FROM KANCHIPURAM<br /><em className="text-bronze">TO YOUR WARDROBE.</em></h2>
+        <p className="mt-5 max-w-md leading-8 text-[#544a40]">
+          Our sarees begin on the looms of Kanchipuram and our veshti sets in the handloom clusters of Tamil Nadu. Every weave is sourced directly, then finished — blouse, border and blouse-piece alike — in our atelier.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <LinkLine href="#/collections?cat=Sarees">Explore sarees</LinkLine>
+          <LinkLine href="#/collections?cat=Men%27s%20Ethnic">Men&rsquo;s ethnic wear</LinkLine>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 function NewArrivals() {
   const [quick, setQuick] = useState<Product>();
-  const news = products.filter((p) => p.badge === 'New').slice(0, 4);
+  const news = ['cotton-kurti', 'party-zardozi', 'pastel-lehenga', 'nehru-jacket']
+    .map((id) => products.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
   if (!news.length) return null;
   return (
     <section className="bg-[#eae2d5]">
       <div className={`${container} py-16 sm:py-24`}>
         <Reveal>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-            <div><Label>07 / New Arrivals</Label><h2 className={`${display} mt-4`}>Just <em className="text-bronze">landed.</em></h2></div>
+            <div><Label>09 / New Arrivals</Label><h2 className={`${display} mt-4`}>Just <em className="text-bronze">landed.</em></h2></div>
             <LinkLine href="#/collections?sort=new">Shop new arrivals</LinkLine>
           </div>
         </Reveal>
@@ -218,7 +289,7 @@ function Testimonials() {
   return (
     <section className="bg-[#eae2d5] text-center">
       <div className={`${container} py-16 sm:py-24`}>
-        <Reveal><div className="flex justify-center"><Label>08 / The Client Experience</Label></div></Reveal>
+        <Reveal><div className="flex justify-center"><Label>10 / The Client Experience</Label></div></Reveal>
         <div aria-live="polite" className="mx-auto mt-6 max-w-4xl">
           <blockquote key={index} className="animate-enter font-display text-[clamp(2.4rem,5.5vw,5.3rem)] leading-[.98] italic">“{quotes[index][0]}”</blockquote>
           <p className={`${keyline} mt-6 text-bronze`}>{quotes[index][1]} · Illustrative client voice</p>
@@ -257,6 +328,8 @@ export default function Home() {
       <CollectionGrid />
       <Experience />
       <Craft />
+      <FestiveEdit />
+      <SouthHeritage />
       <FabricShowcase />
       <ServicesTeaser />
       <NewArrivals />

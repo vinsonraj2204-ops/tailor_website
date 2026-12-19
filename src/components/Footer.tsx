@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_1fr_1fr_.9fr]">
           <div>
             <a href="#/" className="inline-flex min-h-11 items-center"><Wordmark /></a>
-            <p className="mt-5 max-w-64 text-sm leading-7 text-stone">An independent house of bespoke tailoring. Cut by hand, crafted for one.</p>
+            <p className="mt-5 max-w-64 text-sm leading-7 text-stone">Premium Indian fashion — Kanjivaram silks, ethnic wear and bespoke tailoring, cut by hand and crafted for one.</p>
             <div className="mt-5">
               <p className={`${keyline} mb-2 text-gold`}>The House Letter</p>
               {subscribed ? (
